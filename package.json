@@ -5,7 +5,9 @@
   "license": "MIT",
   "scripts": {
     "dev": "NODE_ENV=development tsx server/index.ts",
-    "build": "tsx script/build.ts",
+    "build": "npm run build:client && npm run build:server",
+    "build:client": "vite build",
+    "build:server": "node script/build.js",
     "start": "NODE_ENV=production node dist/index.cjs",
     "check": "tsc",
     "db:push": "drizzle-kit push"
@@ -104,3 +106,12 @@
     "bufferutil": "^4.0.8"
   }
 }
+```
+
+Vervang de HELE inhoud van package.json met dit. Save. Sluit.
+
+Dan type in PowerShell:
+```
+git add .
+git commit -m "Fixed build script"
+git push origin master --force
